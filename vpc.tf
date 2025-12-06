@@ -33,6 +33,7 @@ resource "aws_subnet" "public" {
   count                   = length(var.public_cidr_block)
   vpc_id                  = aws_vpc.main.id
   cidr_block              = var.public_cidr_block[count.index]
+  availability_zone       = local.az_names[count.index]
   map_public_ip_on_launch = true
 
   tags = merge(
@@ -50,6 +51,7 @@ resource "aws_subnet" "private" {
   count      = length(var.private_cidr_block)
   vpc_id     = aws_vpc.main.id
   cidr_block = var.private_cidr_block[count.index]
+  availability_zone       = local.az_names[count.index]
 
 
   tags = merge(
@@ -61,11 +63,12 @@ resource "aws_subnet" "private" {
   )
 }
 
-# creation of private subnet
+# creation of database subnet
 resource "aws_subnet" "database" {
   count      = length(var.database_cidr_block)
   vpc_id     = aws_vpc.main.id
   cidr_block = var.database_cidr_block[count.index]
+  availability_zone       = local.az_names[count.index]
 
 
   tags = merge(
